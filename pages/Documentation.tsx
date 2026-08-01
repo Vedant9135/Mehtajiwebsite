@@ -121,7 +121,7 @@ const docSections: DocSection[] = [
 const badgeColors: Record<string, string> = {
   Popular: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
   New: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-  AI: 'text-purple-500 bg-purple-500/10 border-purple-500/20',
+  AI: 'text-blue-500 bg-blue-500/10 border-blue-500/20',
   Soon: 'text-gray-600 dark:text-slate-300 bg-slate-500/10 border-slate-500/20',
 };
 
@@ -145,7 +145,7 @@ const Documentation: React.FC = () => {
     <div className="min-h-screen">
       {/* Hero */}
       <section className="relative pt-36 pb-16 bg-gray-50 dark:bg-slate-800 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-purple-500/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-blue-500/10 blur-[120px] rounded-full pointer-events-none" />
         <div className="w-full px-4 sm:px-8 lg:px-20 xl:px-32 relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4">Documentation</h1>
@@ -162,7 +162,7 @@ const Documentation: React.FC = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search documentation…"
-                className="w-full bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl py-4 pl-12 pr-4 text-gray-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-shadow"
+                className="w-full bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700  py-4 pl-12 pr-4 text-gray-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow"
               />
             </div>
           </motion.div>
@@ -176,7 +176,7 @@ const Documentation: React.FC = () => {
             <div className="text-center py-20">
               <HelpCircle className="w-10 h-10 text-gray-400 mx-auto mb-4" />
               <p className="text-gray-600 dark:text-slate-300">No results found for "<span className="text-gray-900 dark:text-white">{query}</span>"</p>
-              <button onClick={() => setQuery('')} className="mt-4 text-purple-500 hover:text-purple-500 text-sm transition-colors">
+              <button onClick={() => setQuery('')} className="mt-4 text-blue-500 hover:text-blue-500 text-sm transition-colors">
                 Clear search
               </button>
             </div>
@@ -188,13 +188,13 @@ const Documentation: React.FC = () => {
               return (
                 <motion.div
                   key={section.id}
-                  className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm rounded-2xl p-6 hover:border-purple-500/30 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all"
+                  className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm rounded-2xl p-6 hover:border-blue-500/30 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <div className="w-12 h-12 bg-purple-500/10 rounded-xl border border-purple-500/20 flex items-center justify-center text-purple-500 mb-4">
+                  <div className="w-12 h-12 bg-blue-500/10 rounded-xl border border-blue-500/20 flex items-center justify-center text-blue-500 mb-4">
                     <SectionIcon className="w-6 h-6" />
                   </div>
                   <h2 className="text-gray-900 dark:text-white font-bold text-lg mb-1">{section.title}</h2>
@@ -205,16 +205,16 @@ const Documentation: React.FC = () => {
                       <li key={article.slug}>
                         {/* Articles link to /documentation/:section/:slug — shown as coming soon */}
                         <button
-                          className="w-full flex items-center justify-between gap-2 text-left text-sm text-gray-700 dark:text-slate-200 hover:text-purple-500 transition-colors group py-0.5"
+                          className="w-full flex items-center justify-between gap-2 text-left text-sm text-gray-700 dark:text-slate-200 hover:text-blue-500 transition-colors group py-0.5"
                           onClick={() => {}}
                           title="Documentation articles coming soon"
                         >
                           <span className="flex items-center gap-2">
-                            <ChevronRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                            <ChevronRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
                             {article.title}
                           </span>
                           {article.badge && (
-                            <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border flex-shrink-0 ${badgeColors[article.badge] ?? ''}`}>
+                            <span className={`text-xs font-semibold px-2 py-0.5  border flex-shrink-0 ${badgeColors[article.badge] ?? ''}`}>
                               {article.badge}
                             </span>
                           )}
@@ -233,7 +233,7 @@ const Documentation: React.FC = () => {
       <section className="pb-20">
         <div className="w-full px-4 sm:px-8 lg:px-20 xl:px-32">
           <motion.div
-            className="bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-sm rounded-2xl p-8 flex flex-col md:flex-row items-center gap-6"
+            className="bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-sm  p-8 flex flex-col md:flex-row items-center gap-6"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -247,7 +247,7 @@ const Documentation: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
               <Link
                 to="/#support"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-purple-500 hover:bg-purple-500/90 text-gray-900 dark:text-white font-semibold rounded-xl transition-colors text-sm"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-500 hover:bg-blue-500/90 text-gray-900 dark:text-white font-semibold rounded-xl transition-colors text-sm"
               >
                 Contact Support <ArrowRight className="w-4 h-4" />
               </Link>

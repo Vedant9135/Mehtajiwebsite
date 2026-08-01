@@ -86,9 +86,9 @@ const PrivacyPolicy: React.FC = () => {
                     <p className="text-slate-400">
                         If you have any questions about this Privacy Policy, please contact us at:
                     </p>
-                    <div className="mt-4 bg-gray-100/50 p-6 rounded-xl border border-slate-700">
+                    <div className="mt-4 bg-gray-100/50 p-6  border border-slate-700">
                         <p className="text-white font-semibold">Mahetaji Support</p>
-                        <p className="text-slate-400">Email: <a href="mailto:support@Mahetaji.com" className="text-indigo-400 hover:text-indigo-300">support@Mahetaji.com</a></p>
+                        <p className="text-slate-400">Email: <a href="mailto:support@Mahetaji.com" className="text-blue-400 hover:text-blue-300">support@Mahetaji.com</a></p>
                     </div>
                 </section>
             </div>

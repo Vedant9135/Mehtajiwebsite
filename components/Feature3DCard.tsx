@@ -14,72 +14,22 @@ interface Feature3DCardProps {
 }
 
 const Feature3DCard: React.FC<Feature3DCardProps> = ({ title, description, icon: Icon, color, stats, tags, slug }) => {
-    const ref = useRef<HTMLDivElement>(null);
-
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-
-    const mouseXSpring = useSpring(x);
-    const mouseYSpring = useSpring(y);
-
-    const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["17.5deg", "-17.5deg"]);
-    const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-17.5deg", "17.5deg"]);
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!ref.current) return;
-
-        const rect = ref.current.getBoundingClientRect();
-
-        const width = rect.width;
-        const height = rect.height;
-
-        const mouseX = e.clientX - rect.left;
-        const mouseY = e.clientY - rect.top;
-
-        const xPct = mouseX / width - 0.5;
-        const yPct = mouseY / height - 0.5;
-
-        x.set(xPct);
-        y.set(yPct);
-    };
-
-    const handleMouseLeave = () => {
-        x.set(0);
-        y.set(0);
-    };
-
     return (
-        <motion.div
-            ref={ref}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{
-                rotateY,
-                rotateX,
-                transformStyle: "preserve-3d",
-            }}
-            className="relative h-full w-full rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 p-5 sm:p-6 shadow-sm transition-shadow hover:shadow-xl hover:border-purple-500/30 group"
-        >
-            <div
-                style={{
-                    transform: "translateZ(75px)",
-                    transformStyle: "preserve-3d",
-                }}
-                className={`mb-4 sm:mb-0 sm:absolute sm:-top-6 sm:-right-6 h-14 w-14 sm:h-20 sm:w-20 rounded-2xl ${color} flex items-center justify-center shadow-lg`}
-            >
+        <div className="relative h-full w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 transition-shadow hover:shadow-lg group flex flex-col">
+            <div className={`mb-6 h-12 w-12 rounded-lg ${color} flex items-center justify-center`}>
                 <Icon className={`w-7 h-7 sm:w-10 sm:h-10 text-white`} />
             </div>
-            <div style={{ transform: "translateZ(50px)" }} className="sm:mt-8">
+            <div className="flex-1 flex flex-col">
                 <div className="flex flex-row items-start mb-2">
                     <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{title}</h3>
                     <Link
                         to={`/features/${slug}`}
-                        className="inline-flex items-center gap-1 ml-4 mt-1.5 text-sm font-bold text-purple-500 hover:text-purple-500/80 transition-colors whitespace-nowrap group-hover:translate-x-1"
+                        className="inline-flex items-center gap-1 ml-4 mt-1.5 text-sm font-bold text-blue-500 hover:text-blue-500/80 transition-colors whitespace-nowrap group-hover:translate-x-1"
                     >
                         <Paperclip className="w-4 h-4" />
                     </Link>
                 </div>
-                <p className="text-sm sm:text-base text-gray-600 dark:text-slate-300 leading-relaxed mb-4">
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-6 flex-1">
                     {description}
                 </p>
 
@@ -105,8 +55,7 @@ const Feature3DCard: React.FC<Feature3DCardProps> = ({ title, description, icon:
                 </div>
             </div>
 
-            {/* Glossy overlay removed for cleaner Odoo style */}
-        </motion.div>
+        </div>
     );
 };
 

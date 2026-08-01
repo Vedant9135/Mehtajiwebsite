@@ -19,7 +19,7 @@ interface ReleaseEntry {
 }
 
 const typeConfig: Record<ChangeType, { label: string; color: string; bg: string; icon: React.ElementType }> = {
-  feature: { label: 'New', color: 'text-purple-500', bg: 'bg-purple-500/10 border border-purple-500/20', icon: Star },
+  feature: { label: 'New', color: 'text-blue-500', bg: 'bg-blue-500/10 border border-blue-500/20', icon: Star },
   fix: { label: 'Fix', color: 'text-amber-400', bg: 'bg-amber-500/10 border border-amber-500/20', icon: Wrench },
   improvement: { label: 'Improved', color: 'text-emerald-400', bg: 'bg-emerald-500/10 border border-emerald-500/20', icon: Zap },
   security: { label: 'Security', color: 'text-rose-400', bg: 'bg-rose-500/10 border border-rose-500/20', icon: Shield },
@@ -68,7 +68,7 @@ const releases: ReleaseEntry[] = [
     version: 'v1.0.0',
     date: 'November 29, 2024',
     label: 'Initial Release',
-    labelColor: 'text-purple-500 bg-purple-500/10 border-purple-500/20',
+    labelColor: 'text-blue-500 bg-blue-500/10 border-blue-500/20',
     summary: 'The first public release of Mahetaji—a privacy-first, AI-powered accounting solution for modern small businesses.',
     changes: [
       { type: 'feature', text: 'Core accounting: ledger, trial balance, balance sheet, and P&L.' },
@@ -86,7 +86,7 @@ const ReleaseCard: React.FC<{ release: ReleaseEntry; index: number }> = ({ relea
 
   return (
     <motion.div
-      className="border border-gray-100 dark:border-slate-700 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm"
+      className="border border-gray-100 dark:border-slate-700  overflow-hidden bg-white dark:bg-slate-900 shadow-sm"
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
@@ -98,14 +98,14 @@ const ReleaseCard: React.FC<{ release: ReleaseEntry; index: number }> = ({ relea
         className="w-full flex items-center gap-4 px-6 py-5 text-left hover:bg-white transition-colors"
       >
         {/* Timeline dot */}
-        <div className="w-3 h-3 rounded-full bg-purple-500 ring-4 ring-purple-500/10 flex-shrink-0" />
+        <div className="w-3 h-3  bg-blue-500 ring-4 ring-blue-500/10 flex-shrink-0" />
 
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-purple-500 font-bold text-lg">{release.version}</span>
+            <span className="font-mono text-blue-500 font-bold text-lg">{release.version}</span>
             <span className="text-gray-500 dark:text-slate-400 text-sm">{release.date}</span>
             {release.label && (
-              <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${release.labelColor}`}>
+              <span className={`text-xs font-semibold px-2.5 py-0.5  border ${release.labelColor}`}>
                 {release.label}
               </span>
             )}
@@ -138,7 +138,7 @@ const ReleaseCard: React.FC<{ release: ReleaseEntry; index: number }> = ({ relea
                   const CfgIcon = cfg.icon;
                   return (
                     <li key={i} className="flex items-start gap-3">
-                      <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full flex-shrink-0 mt-0.5 ${cfg.bg} ${cfg.color}`}>
+                      <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5  flex-shrink-0 mt-0.5 ${cfg.bg} ${cfg.color}`}>
                         <CfgIcon className="w-3 h-3" />
                         {cfg.label}
                       </span>
@@ -160,7 +160,7 @@ const Changelog: React.FC = () => {
     <div className="min-h-screen">
       {/* Hero */}
       <section className="relative pt-36 pb-16 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-purple-500/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-blue-500/10 blur-[120px] rounded-full pointer-events-none" />
         <div className="w-full px-4 sm:px-8 lg:px-20 xl:px-32 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -168,10 +168,10 @@ const Changelog: React.FC = () => {
             transition={{ duration: 0.6 }}
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-purple-500/10 rounded-xl border border-purple-500/20 flex items-center justify-center text-purple-500">
+              <div className="w-10 h-10 bg-blue-500/10 rounded-xl border border-blue-500/20 flex items-center justify-center text-blue-500">
                 <Rocket className="w-5 h-5" />
               </div>
-              <span className="text-purple-500 font-semibold text-sm uppercase tracking-widest">Release Notes</span>
+              <span className="text-blue-500 font-semibold text-sm uppercase tracking-widest">Release Notes</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4">Changelog</h1>
             <p className="text-lg text-gray-600 dark:text-slate-300 leading-relaxed">
@@ -196,7 +196,7 @@ const Changelog: React.FC = () => {
               return (
                 <span
                   key={cfg.label}
-                  className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full ${cfg.bg} ${cfg.color}`}
+                  className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1  ${cfg.bg} ${cfg.color}`}
                 >
                   <CfgIcon className="w-3 h-3" />
                   {cfg.label}

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { features } from '../data/features';
+import { views } from '../data/features';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -27,20 +27,20 @@ const FeaturesPage: React.FC = () => {
     <div className="min-h-screen">
       {/* Hero */}
       <section className="relative pt-36 pb-16 overflow-hidden bg-white dark:bg-slate-900">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-purple-500/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[400px] h-[300px] bg-purple-500/5 blur-[100px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-blue-500/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[400px] h-[300px] bg-blue-500/5 blur-[100px] rounded-full pointer-events-none" />
         <div className="w-full px-4 sm:px-8 lg:px-20 xl:px-32 relative z-10 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block mb-4 px-3 py-1 bg-purple-500/10 border border-purple-500/20 rounded-full text-purple-500 text-sm font-bold tracking-wide uppercase">
-              {features.length} Modules
+            <span className="inline-block mb-4 px-3 py-1 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-500 text-sm font-bold tracking-wide uppercase">
+              {views.length} Modules
             </span>
             <h1 className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white mb-6 leading-tight">
               Everything Mahetaji{' '}
-              <span className="text-purple-500">
+              <span className="text-blue-500">
                 can do for you
               </span>
             </h1>
@@ -60,7 +60,7 @@ const FeaturesPage: React.FC = () => {
             initial="hidden"
             animate="visible"
           >
-            {features.map((feature) => {
+            {views.map((feature) => {
               const Icon = feature.icon;
               return (
                 <motion.div
@@ -69,7 +69,7 @@ const FeaturesPage: React.FC = () => {
                 >
                   <Link
                     to={`/features/${feature.slug}`}
-                    className="flex flex-col h-full bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-xl hover:border-purple-500/40 transition-all duration-300 group"
+                    className="flex flex-col h-full bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl p-6 hover:shadow-xl hover:border-blue-500/40 transition-all duration-300 group"
                   >
                     {/* Icon */}
                     <div className={`w-14 h-14 ${feature.color} rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm mb-6 group-hover:scale-110 group-hover:shadow-lg transition-all duration-300`}>
@@ -78,7 +78,7 @@ const FeaturesPage: React.FC = () => {
                     {/* Text */}
                     <div className="flex-1 flex flex-col min-w-0">
                       <div className="flex items-start justify-between gap-4 mb-3">
-                        <h2 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-purple-500 transition-colors">
+                        <h2 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-500 transition-colors">
                           {feature.title}
                         </h2>
                         <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 whitespace-nowrap flex-shrink-0">
@@ -94,7 +94,7 @@ const FeaturesPage: React.FC = () => {
                           </span>
                         ))}
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-purple-500 group-hover:text-purple-600 transition-colors">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-500 group-hover:text-blue-600 transition-colors">
                         View details <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </span>
                     </div>
@@ -116,7 +116,7 @@ const FeaturesPage: React.FC = () => {
             viewport={{ once: true }}
           >
             {/* Background elements */}
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
             <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-fuchsia-800/5 rounded-full blur-3xl pointer-events-none"></div>
             
             <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-6 relative z-10">
@@ -127,7 +127,7 @@ const FeaturesPage: React.FC = () => {
             </p>
             <Link
               to="/download"
-              className="inline-flex relative z-10 items-center gap-2 px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-full transition-colors shadow-lg shadow-purple-500/20"
+              className="inline-flex relative z-10 items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full transition-colors shadow-lg shadow-blue-500/20"
             >
               Download Now <ArrowRight className="w-5 h-5" />
             </Link>

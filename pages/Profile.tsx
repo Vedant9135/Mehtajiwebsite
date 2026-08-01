@@ -230,7 +230,7 @@ const Profile: React.FC = () => {
     if (loading) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-800">
-                <div className="w-12 h-12 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin"></div>
+                <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600  animate-spin"></div>
             </div>
         );
     }
@@ -269,9 +269,9 @@ const Profile: React.FC = () => {
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all ${activeTab === tab.id
-                                    ? 'bg-purple-600 text-white shadow-lg shadow-purple-200 scale-105'
-                                    : 'bg-white dark:bg-slate-900 text-gray-600 dark:text-slate-300 hover:bg-white/80 border border-transparent hover:border-purple-100'
+                                className={`w-full flex items-center gap-3 px-4 py-3.5  text-sm font-bold transition-all ${activeTab === tab.id
+                                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-200 scale-105'
+                                    : 'bg-white dark:bg-slate-900 text-gray-600 dark:text-slate-300 hover:bg-white/80 border border-transparent hover:border-blue-100'
                                     }`}
                             >
                                 <tab.icon className="w-5 h-5" />
@@ -287,15 +287,15 @@ const Profile: React.FC = () => {
                             key={activeTab}
                             initial={{ opacity: 0, x: 10 }}
                             animate={{ opacity: 1, x: 0 }}
-                            className="bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-700 shadow-xl shadow-gray-200/50 p-8"
+                            className="bg-white dark:bg-slate-900  border border-gray-100 dark:border-slate-700 shadow-xl shadow-gray-200/50 p-8"
                         >
                             {activeTab === 'personal' && (
                                 <form onSubmit={handleUpdateProfile}>
                                     <div className="flex flex-col md:flex-row gap-8 items-start mb-10">
                                         <div className="relative group">
-                                            <div className="w-24 h-24 rounded-3xl bg-purple-100 flex items-center justify-center text-purple-600 border-4 border-white dark:border-slate-700 shadow-lg overflow-hidden">
+                                            <div className="w-24 h-24 rounded-3xl bg-blue-100 flex items-center justify-center text-blue-600 border-4 border-white dark:border-slate-700 shadow-lg overflow-hidden">
                                                 {uploading ? (
-                                                    <div className="animate-spin w-6 h-6 border-2 border-purple-600 border-t-transparent rounded-full" />
+                                                    <div className="animate-spin w-6 h-6 border-2 border-blue-600 border-t-transparent " />
                                                 ) : user?.photoURL ? (
                                                     <img src={user.photoURL} alt="Profile" className="w-full h-full object-cover" />
                                                 ) : (
@@ -312,7 +312,7 @@ const Profile: React.FC = () => {
                                             <button
                                                 type="button"
                                                 onClick={() => fileInputRef.current?.click()}
-                                                className="absolute -bottom-2 -right-2 p-2 bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-gray-100 dark:border-slate-700 text-purple-600 hover:scale-110 transition-transform"
+                                                className="absolute -bottom-2 -right-2 p-2 bg-white dark:bg-slate-900  shadow-lg border border-gray-100 dark:border-slate-700 text-blue-600 hover:scale-110 transition-transform"
                                             >
                                                 <Camera className="w-4 h-4" />
                                             </button>
@@ -324,7 +324,7 @@ const Profile: React.FC = () => {
                                                 <button
                                                     type="button"
                                                     onClick={() => fileInputRef.current?.click()}
-                                                    className="text-xs font-bold px-3 py-1.5 bg-purple-50 text-purple-600 rounded-lg hover:bg-purple-100 transition-colors"
+                                                    className="text-xs font-bold px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors"
                                                 >
                                                     {uploading ? 'Uploading...' : 'Change Photo'}
                                                 </button>
@@ -336,12 +336,12 @@ const Profile: React.FC = () => {
                                         <div className="space-y-2">
                                             <label className="text-sm font-bold text-gray-700 dark:text-slate-200 ml-1">Full Name</label>
                                             <div className="relative group">
-                                                <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-purple-600" />
+                                                <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-600" />
                                                 <input
                                                     type="text"
                                                     value={name}
                                                     onChange={(e) => setName(e.target.value)}
-                                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl outline-none focus:ring-4 focus:ring-purple-100 focus:border-purple-400 transition-all font-medium"
+                                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition-all font-medium"
                                                 />
                                             </div>
                                         </div>
@@ -353,27 +353,27 @@ const Profile: React.FC = () => {
                                                     type="email"
                                                     value={user?.email || ''}
                                                     disabled
-                                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl outline-none cursor-not-allowed font-medium"
+                                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700  outline-none cursor-not-allowed font-medium"
                                                 />
                                             </div>
                                         </div>
                                         <div className="space-y-2">
                                             <label className="text-sm font-bold text-gray-700 dark:text-slate-200 ml-1">Phone Number</label>
                                             <div className="relative group">
-                                                <Smartphone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-purple-600" />
+                                                <Smartphone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-600" />
                                                 <input
                                                     type="tel"
                                                     value={phone}
                                                     onChange={(e) => setPhone(e.target.value)}
-                                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl outline-none focus:ring-4 focus:ring-purple-100 focus:border-purple-400 transition-all font-medium"
+                                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition-all font-medium"
                                                 />
                                             </div>
                                         </div>
                                         <div className="space-y-2">
                                             <label className="text-sm font-bold text-gray-700 dark:text-slate-200 ml-1">Timezone</label>
                                             <div className="relative group">
-                                                <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-purple-600" />
-                                                <select className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl outline-none focus:ring-4 focus:ring-purple-100 focus:border-purple-400 transition-all font-medium appearance-none">
+                                                <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-600" />
+                                                <select className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition-all font-medium appearance-none">
                                                     <option>(GMT+05:30) Mumbai, India</option>
                                                     <option>(GMT-05:00) Eastern Time</option>
                                                     <option>(GMT+00:00) London, UK</option>
@@ -386,7 +386,7 @@ const Profile: React.FC = () => {
                                         <button
                                             type="submit"
                                             disabled={saving}
-                                            className="flex items-center gap-2 px-8 py-3.5 bg-purple-600 hover:bg-purple-700 text-white font-black rounded-2xl shadow-xl shadow-purple-200 transition-all active:scale-95 disabled:opacity-70"
+                                            className="flex items-center gap-2 px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-2xl shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:opacity-70"
                                         >
                                             {saving ? 'Saving...' : (
                                                 <>
@@ -407,8 +407,8 @@ const Profile: React.FC = () => {
                                             <p className="text-gray-500 dark:text-slate-400 text-sm">Update your password to keep your account secure.</p>
                                         </div>
 
-                                        {passError && <div className="p-4 bg-red-50 border border-red-100 text-red-600 rounded-xl text-sm font-bold">{passError}</div>}
-                                        {passSuccess && <div className="p-4 bg-green-50 border border-green-100 text-green-600 rounded-xl text-sm font-bold flex items-center gap-2">
+                                        {passError && <div className="p-4 bg-red-50 border border-red-100 text-red-600  text-sm font-bold">{passError}</div>}
+                                        {passSuccess && <div className="p-4 bg-green-50 border border-green-100 text-green-600  text-sm font-bold flex items-center gap-2">
                                             <CheckCircle className="w-5 h-5" /> {passSuccess}
                                         </div>}
 
@@ -422,10 +422,10 @@ const Profile: React.FC = () => {
                                                         required
                                                         value={currentPassword}
                                                         onChange={(e) => setCurrentPassword(e.target.value)}
-                                                        className="w-full pl-12 pr-12 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl outline-none focus:ring-4 focus:ring-purple-100 focus:border-purple-400 transition-all font-medium"
+                                                        className="w-full pl-12 pr-12 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition-all font-medium"
                                                         placeholder="••••••••"
                                                     />
-                                                    <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-600 transition-colors">
+                                                    <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600 transition-colors">
                                                         {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                                     </button>
                                                 </div>
@@ -440,7 +440,7 @@ const Profile: React.FC = () => {
                                                         required
                                                         value={newPassword}
                                                         onChange={(e) => setNewPassword(e.target.value)}
-                                                        className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl outline-none focus:ring-4 focus:ring-purple-100 focus:border-purple-400 transition-all font-medium"
+                                                        className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition-all font-medium"
                                                         placeholder="••••••••"
                                                     />
                                                 </div>
@@ -455,7 +455,7 @@ const Profile: React.FC = () => {
                                                         required
                                                         value={confirmNewPassword}
                                                         onChange={(e) => setConfirmNewPassword(e.target.value)}
-                                                        className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl outline-none focus:ring-4 focus:ring-purple-100 focus:border-purple-400 transition-all font-medium"
+                                                        className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition-all font-medium"
                                                         placeholder="••••••••"
                                                     />
                                                 </div>
@@ -479,7 +479,7 @@ const Profile: React.FC = () => {
                                             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Product License Key</h3>
                                             <p className="text-gray-500 dark:text-slate-400 text-sm">Select your plan and get your unique activation key.</p>
                                         </div>
-                                        <div className="px-4 py-2 bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-full text-xs font-black uppercase tracking-widest border border-purple-100 dark:border-purple-500/20">
+                                        <div className="px-4 py-2 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400  text-xs font-black uppercase tracking-widest border border-blue-100 dark:border-blue-500/20">
                                             {selectedPlan} Plan • {selectedBilling === 'custom-minutes' ? `${customMinutes} min` : selectedBilling === 'custom-hours' ? `${customHours} hr` : selectedBilling}
                                         </div>
                                     </div>
@@ -496,18 +496,18 @@ const Profile: React.FC = () => {
                                                 <button
                                                     key={plan.id}
                                                     onClick={() => setSelectedPlan(plan.id)}
-                                                    className={`relative p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 group ${selectedPlan === plan.id
-                                                        ? 'border-purple-600 bg-purple-50/50 dark:bg-purple-500/10'
-                                                        : 'border-gray-100 dark:border-slate-700 hover:border-purple-200 bg-white dark:bg-slate-900'
+                                                    className={`relative p-4  border-2 transition-all flex flex-col items-center gap-2 group ${selectedPlan === plan.id
+                                                        ? 'border-blue-600 bg-blue-50/50 dark:bg-blue-500/10'
+                                                        : 'border-gray-100 dark:border-slate-700 hover:border-blue-200 bg-white dark:bg-slate-900'
                                                         }`}
                                                 >
-                                                    <div className={`w-3 h-3 rounded-full ${plan.color} shadow-sm`} />
-                                                    <span className={`font-bold ${selectedPlan === plan.id ? 'text-purple-600' : 'text-gray-600 dark:text-slate-300'}`}>
+                                                    <div className={`w-3 h-3  ${plan.color} shadow-sm`} />
+                                                    <span className={`font-bold ${selectedPlan === plan.id ? 'text-blue-600' : 'text-gray-600 dark:text-slate-300'}`}>
                                                         {plan.label}
                                                     </span>
                                                     {selectedPlan === plan.id && (
                                                         <div className="absolute top-2 right-2">
-                                                            <CheckCircle className="w-4 h-4 text-purple-600" />
+                                                            <CheckCircle className="w-4 h-4 text-blue-600" />
                                                         </div>
                                                     )}
                                                 </button>
@@ -530,9 +530,9 @@ const Profile: React.FC = () => {
                                                 <button
                                                     key={cycle.id}
                                                     onClick={() => setSelectedBilling(cycle.id)}
-                                                    className={`px-6 py-3 rounded-xl text-sm font-bold transition-all border ${selectedBilling === cycle.id
+                                                    className={`px-6 py-3  text-sm font-bold transition-all border ${selectedBilling === cycle.id
                                                         ? 'bg-gray-900 text-white border-gray-900 shadow-lg'
-                                                        : 'bg-white dark:bg-slate-900 text-gray-600 dark:text-slate-300 border-gray-100 dark:border-slate-700 hover:border-purple-200'
+                                                        : 'bg-white dark:bg-slate-900 text-gray-600 dark:text-slate-300 border-gray-100 dark:border-slate-700 hover:border-blue-200'
                                                         }`}
                                                 >
                                                     {cycle.label}
@@ -550,7 +550,7 @@ const Profile: React.FC = () => {
                                                     max={8760}
                                                     value={customHours}
                                                     onChange={(e) => setCustomHours(Math.max(1, parseInt(e.target.value) || 1))}
-                                                    className="w-full px-4 py-3 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl outline-none focus:ring-4 focus:ring-purple-100 focus:border-purple-400 transition-all font-mono font-bold text-center"
+                                                    className="w-full px-4 py-3 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition-all font-mono font-bold text-center"
                                                 />
                                             </div>
                                         )}
@@ -565,29 +565,29 @@ const Profile: React.FC = () => {
                                                     max={525600}
                                                     value={customMinutes}
                                                     onChange={(e) => setCustomMinutes(Math.max(1, parseInt(e.target.value) || 1))}
-                                                    className="w-full px-4 py-3 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl outline-none focus:ring-4 focus:ring-purple-100 focus:border-purple-400 transition-all font-mono font-bold text-center"
+                                                    className="w-full px-4 py-3 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition-all font-mono font-bold text-center"
                                                 />
                                             </div>
                                         )}
                                     </div>
 
-                                    <div className="p-8 bg-purple-50 dark:bg-slate-800/80 rounded-3xl border border-purple-100 dark:border-slate-700 border-dashed relative overflow-hidden">
+                                    <div className="p-8 bg-blue-50 dark:bg-slate-800/80  border border-blue-100 dark:border-slate-700 border-dashed relative overflow-hidden">
                                         <div className="absolute top-0 right-0 p-4 opacity-10">
                                             <KeyRound className="w-24 h-24" />
                                         </div>
 
                                         <div className="relative z-10">
                                             <div className="flex items-center justify-between mb-3">
-                                                <label className="text-xs font-black text-purple-600 uppercase tracking-widest block">Your Secret Key</label>
+                                                <label className="text-xs font-black text-blue-600 uppercase tracking-widest block">Your Secret Key</label>
                                                 <button
                                                     onClick={generateKey}
-                                                    className="text-xs font-bold text-purple-600 hover:text-purple-700 underline"
+                                                    className="text-xs font-bold text-blue-600 hover:text-blue-700 underline"
                                                 >
                                                     Generate New Key
                                                 </button>
                                             </div>
                                             <div className="flex flex-col sm:flex-row gap-4">
-                                                <div className="flex-1 bg-white dark:bg-slate-900 border border-purple-200 px-6 py-4 rounded-2xl font-mono text-sm md:text-base font-bold text-gray-800 dark:text-slate-100 tracking-wider flex items-center shadow-sm overflow-x-auto whitespace-nowrap">
+                                                <div className="flex-1 bg-white dark:bg-slate-900 border border-blue-200 px-6 py-4  font-mono text-sm md:text-base font-bold text-gray-800 dark:text-slate-100 tracking-wider flex items-center shadow-sm overflow-x-auto whitespace-nowrap">
                                                     {licenseKey}
                                                 </div>
                                                 <button
@@ -596,9 +596,9 @@ const Profile: React.FC = () => {
                                                         setCopied(true);
                                                         setTimeout(() => setCopied(false), 2000);
                                                     }}
-                                                    className={`flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-black transition-all active:scale-95 whitespace-nowrap ${copied
+                                                    className={`flex items-center justify-center gap-2 px-8 py-4  font-black transition-all active:scale-95 whitespace-nowrap ${copied
                                                         ? 'bg-green-500 text-white shadow-lg shadow-green-200'
-                                                        : 'bg-purple-600 text-white shadow-lg shadow-purple-200 hover:bg-purple-700'
+                                                        : 'bg-blue-600 text-white shadow-lg shadow-blue-200 hover:bg-blue-700'
                                                         }`}
                                                 >
                                                     {copied ? (
@@ -619,15 +619,15 @@ const Profile: React.FC = () => {
 
                                     {/* Current Active Key from Firebase */}
                                     {userData?.licenseKey ? (
-                                        <div className="p-6 bg-emerald-50 dark:bg-emerald-900/10 rounded-3xl border border-emerald-200 dark:border-emerald-800 space-y-4">
+                                        <div className="p-6 bg-emerald-50 dark:bg-emerald-900/10  border border-emerald-200 dark:border-emerald-800 space-y-4">
                                             <div className="flex items-center gap-2 mb-1">
-                                                <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+                                                <div className="w-2 h-2 bg-emerald-500  animate-pulse" />
                                                 <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
                                                     Current Active Key
                                                 </span>
                                             </div>
 
-                                            <div className="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-700 px-5 py-3 rounded-2xl font-mono text-xs font-bold text-gray-800 dark:text-slate-100 tracking-wider overflow-x-auto whitespace-nowrap select-all">
+                                            <div className="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-700 px-5 py-3  font-mono text-xs font-bold text-gray-800 dark:text-slate-100 tracking-wider overflow-x-auto whitespace-nowrap select-all">
                                                 {userData.licenseKey.key}
                                             </div>
 
@@ -681,11 +681,11 @@ const Profile: React.FC = () => {
 
                                             {/* Status */}
                                             {userData.licenseKey.expiresAt && (
-                                                <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest ${new Date(userData.licenseKey.expiresAt) > new Date()
+                                                <div className={`inline-flex items-center gap-2 px-4 py-2  text-xs font-black uppercase tracking-widest ${new Date(userData.licenseKey.expiresAt) > new Date()
                                                     ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400'
                                                     : 'bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400'
                                                     }`}>
-                                                    <div className={`w-1.5 h-1.5 rounded-full ${new Date(userData.licenseKey.expiresAt) > new Date()
+                                                    <div className={`w-1.5 h-1.5  ${new Date(userData.licenseKey.expiresAt) > new Date()
                                                         ? 'bg-emerald-500'
                                                         : 'bg-red-500'
                                                         }`} />
@@ -694,7 +694,7 @@ const Profile: React.FC = () => {
                                             )}
                                         </div>
                                     ) : (
-                                        <div className="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700 text-center">
+                                        <div className="p-6 bg-gray-50 dark:bg-slate-800  border border-gray-100 dark:border-slate-700 text-center">
                                             <p className="text-sm text-gray-500 dark:text-slate-400">No active license key. Generate one above to get started.</p>
                                         </div>
                                     )}
@@ -707,8 +707,8 @@ const Profile: React.FC = () => {
                                                 { step: '02', title: 'Open App', desc: 'Launch and go to settings' },
                                                 { step: '03', title: 'Activate', desc: 'Paste your key to unlock' }
                                             ].map((s, i) => (
-                                                <div key={i} className="p-4 bg-gray-50 dark:bg-slate-800 rounded-2xl">
-                                                    <span className="text-xs font-black text-purple-600 block mb-1">{s.step}</span>
+                                                <div key={i} className="p-4 bg-gray-50 dark:bg-slate-800 ">
+                                                    <span className="text-xs font-black text-blue-600 block mb-1">{s.step}</span>
                                                     <p className="text-sm font-bold text-gray-900 dark:text-white">{s.title}</p>
                                                     <p className="text-xs text-gray-500 dark:text-slate-400">{s.desc}</p>
                                                 </div>
@@ -736,8 +736,8 @@ const Profile: React.FC = () => {
                                                     <p className="text-sm font-bold text-gray-900 dark:text-white">{n.label}</p>
                                                     <p className="text-xs text-gray-400">{n.desc}</p>
                                                 </div>
-                                                <div className={`w-12 h-6 rounded-full relative cursor-pointer transition-colors ${n.active ? 'bg-purple-600' : 'bg-gray-200 dark:bg-slate-700'}`}>
-                                                    <div className={`absolute top-1 w-4 h-4 bg-white dark:bg-slate-900 rounded-full transition-all ${n.active ? 'right-1' : 'left-1'}`}></div>
+                                                <div className={`w-12 h-6  relative cursor-pointer transition-colors ${n.active ? 'bg-blue-600' : 'bg-gray-200 dark:bg-slate-700'}`}>
+                                                    <div className={`absolute top-1 w-4 h-4 bg-white dark:bg-slate-900  transition-all ${n.active ? 'right-1' : 'left-1'}`}></div>
                                                 </div>
                                             </div>
                                         ))}

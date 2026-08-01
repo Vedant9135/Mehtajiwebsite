@@ -32,19 +32,19 @@ const Footer: React.FC = () => {
           {/* Brand */}
           <div className="col-span-1 md:col-span-2">
             <p className="text-gray-600 dark:text-slate-300 max-w-sm leading-relaxed text-sm">
-              The smart, AI-powered accounting solution for modern Indian businesses. Privacy-first, offline, and secure.
+              The integrated desktop software for Indian jewelers and retailers. Privacy-first, offline, and secure.
             </p>
             <div className="flex gap-4 mt-6">
-              <a href="#" aria-label="Twitter" className="text-gray-400 hover:text-purple-500 transition-colors">
+              <a href="#" aria-label="Twitter" className="text-gray-400 hover:text-blue-500 transition-colors">
                 <Twitter className="w-5 h-5" />
               </a>
-              <a href="#" aria-label="GitHub" className="text-gray-400 hover:text-purple-500 transition-colors">
+              <a href="#" aria-label="GitHub" className="text-gray-400 hover:text-blue-500 transition-colors">
                 <Github className="w-5 h-5" />
               </a>
-              <a href="#" aria-label="LinkedIn" className="text-gray-400 hover:text-purple-500 transition-colors">
+              <a href="#" aria-label="LinkedIn" className="text-gray-400 hover:text-blue-500 transition-colors">
                 <Linkedin className="w-5 h-5" />
               </a>
-              <a href="mailto:support@mahetaji.com" aria-label="Email" className="text-gray-400 hover:text-purple-500 transition-colors">
+              <a href="mailto:support@mahetaji.com" aria-label="Email" className="text-gray-400 hover:text-blue-500 transition-colors">
                 <Mail className="w-5 h-5" />
               </a>
             </div>
@@ -57,7 +57,7 @@ const Footer: React.FC = () => {
               <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link.to}>
-                    <Link to={link.to} className="text-gray-600 dark:text-slate-300 hover:text-purple-500 transition-colors text-sm">
+                    <Link to={link.to} className="text-gray-600 dark:text-slate-300 hover:text-blue-500 transition-colors text-sm">
                       {link.label}
                     </Link>
                   </li>

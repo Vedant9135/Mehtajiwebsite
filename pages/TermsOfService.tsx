@@ -77,7 +77,7 @@ const TermsOfService: React.FC = () => {
                 <section className="mb-8">
                     <h2 className="text-2xl font-bold text-white mb-4">9. Contact Information</h2>
                     <p className="text-slate-400">
-                        If you have any questions about these Terms, please contact us at <a href="mailto:support@Mahetaji.com" className="text-indigo-400 hover:text-indigo-300">support@Mahetaji.com</a>.
+                        If you have any questions about these Terms, please contact us at <a href="mailto:support@Mahetaji.com" className="text-blue-400 hover:text-blue-300">support@Mahetaji.com</a>.
                     </p>
                 </section>
             </div>

@@ -126,8 +126,8 @@ const Signup: React.FC = () => {
         return (
             <div className="min-h-screen pt-24 pb-12 flex items-center justify-center bg-slate-50 dark:bg-slate-800 relative overflow-hidden">
                 {/* Background Orbs */}
-                <div className="absolute top-0 right-0 w-96 h-96 bg-purple-200/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-                <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-300/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none" />
+                <div className="absolute top-0 right-0 w-96 h-96 bg-blue-200/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+                <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-300/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none" />
 
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -138,7 +138,7 @@ const Signup: React.FC = () => {
                         <motion.div
                             initial={{ scale: 0.5, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
-                            className="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-purple-200"
+                            className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-200"
                         >
                             <Mail className="w-8 h-8 animate-pulse" />
                         </motion.div>
@@ -146,15 +146,15 @@ const Signup: React.FC = () => {
                         <h1 className="text-2xl font-black text-gray-900 dark:text-white mb-2 tracking-tight">Verify Your Email</h1>
                         <p className="text-gray-500 dark:text-slate-400 font-medium mb-6">
                             We've sent a verification link to <br />
-                            <span className="text-purple-600 font-bold">{email}</span>
+                            <span className="text-blue-600 font-bold">{email}</span>
                         </p>
                         
-                        <div className="bg-purple-50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/50 rounded-2xl p-4 mb-6 text-sm text-purple-700 dark:text-purple-300 font-medium leading-relaxed">
+                        <div className="bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50  p-4 mb-6 text-sm text-blue-700 dark:text-blue-300 font-medium leading-relaxed">
                             Please check your inbox (and <strong>Spam/Junk</strong> folders) and click the link to verify your account.
                         </div>
 
                         {error && (
-                            <div className="bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 p-4 rounded-xl text-sm font-medium mb-6 border border-red-100 dark:border-red-500/20">
+                            <div className="bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 p-4  text-sm font-medium mb-6 border border-red-100 dark:border-red-500/20">
                                 {error}
                             </div>
                         )}
@@ -163,7 +163,7 @@ const Signup: React.FC = () => {
                             <button
                                 onClick={handleResendEmail}
                                 disabled={resendCooldown > 0}
-                                className="w-full py-4 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 disabled:hover:bg-purple-400 text-white rounded-2xl font-black shadow-xl shadow-purple-200 transition-all active:scale-95 flex items-center justify-center gap-2"
+                                className="w-full py-4 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:hover:bg-blue-400 text-white rounded-2xl font-black shadow-xl shadow-blue-200 transition-all active:scale-95 flex items-center justify-center gap-2"
                             >
                                 {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend Verification Email'}
                             </button>
@@ -186,8 +186,8 @@ const Signup: React.FC = () => {
     return (
         <div className="min-h-screen pt-24 pb-12 flex items-center justify-center bg-slate-50 dark:bg-slate-800 relative overflow-hidden">
             {/* Background Orbs */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-purple-200/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-300/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none" />
+            <div className="absolute top-0 right-0 w-96 h-96 bg-blue-200/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-300/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none" />
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -199,7 +199,7 @@ const Signup: React.FC = () => {
                         <motion.div
                             initial={{ scale: 0.5, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
-                            className="w-16 h-16 bg-purple-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-purple-200"
+                            className="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-200"
                         >
                             <UserPlus className="w-8 h-8" />
                         </motion.div>
@@ -208,7 +208,7 @@ const Signup: React.FC = () => {
                     </div>
 
                     {error && (
-                        <div className="bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 p-4 rounded-xl text-sm font-medium mb-6 border border-red-100 dark:border-red-500/20 animate-shake">
+                        <div className="bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 p-4  text-sm font-medium mb-6 border border-red-100 dark:border-red-500/20 animate-shake">
                             {error}
                         </div>
                     )}
@@ -217,13 +217,13 @@ const Signup: React.FC = () => {
                         <div>
                             <label className="text-sm font-bold text-gray-700 dark:text-slate-200 mb-1.5 block ml-1">Full Name</label>
                             <div className="relative group">
-                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-purple-600 transition-colors">
+                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-blue-600 transition-colors">
                                     <User className="w-5 h-5" />
                                 </div>
                                 <input
                                     type="text"
                                     required
-                                    className="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl focus:ring-4 focus:ring-purple-100 focus:border-purple-400 outline-none transition-all font-medium"
+                                    className="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  focus:ring-4 focus:ring-blue-100 focus:border-blue-400 outline-none transition-all font-medium"
                                     placeholder="John Doe"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
@@ -235,13 +235,13 @@ const Signup: React.FC = () => {
                             <div>
                                 <label className="text-sm font-bold text-gray-700 dark:text-slate-200 mb-1.5 block ml-1">Email Address</label>
                                 <div className="relative group">
-                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-purple-600 transition-colors">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-blue-600 transition-colors">
                                         <Mail className="w-5 h-5" />
                                     </div>
                                     <input
                                         type="email"
                                         required
-                                        className="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl focus:ring-4 focus:ring-purple-100 focus:border-purple-400 outline-none transition-all font-medium"
+                                        className="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  focus:ring-4 focus:ring-blue-100 focus:border-blue-400 outline-none transition-all font-medium"
                                         placeholder="your@email.com"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
@@ -256,7 +256,7 @@ const Signup: React.FC = () => {
                                         <select
                                             value={countryCode}
                                             onChange={(e) => setCountryCode(e.target.value)}
-                                            className="appearance-none pl-3 pr-8 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl focus:ring-4 focus:ring-purple-100 focus:border-purple-400 outline-none transition-all font-bold text-sm h-full"
+                                            className="appearance-none pl-3 pr-8 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  focus:ring-4 focus:ring-blue-100 focus:border-blue-400 outline-none transition-all font-bold text-sm h-full"
                                         >
                                             {countryCodes.map(c => (
                                                 <option key={c.code} value={c.code}>{c.label} {c.code}</option>
@@ -267,13 +267,13 @@ const Signup: React.FC = () => {
                                         </div>
                                     </div>
                                     <div className="relative group flex-1">
-                                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-purple-600 transition-colors">
+                                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-blue-600 transition-colors">
                                             <Smartphone className="w-5 h-5" />
                                         </div>
                                         <input
                                             type="tel"
                                             required
-                                            className="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl focus:ring-4 focus:ring-purple-100 focus:border-purple-400 outline-none transition-all font-medium"
+                                            className="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  focus:ring-4 focus:ring-blue-100 focus:border-blue-400 outline-none transition-all font-medium"
                                             placeholder="98765 43210"
                                             value={phone}
                                             onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
@@ -286,13 +286,13 @@ const Signup: React.FC = () => {
                         <div>
                             <label className="text-sm font-bold text-gray-700 dark:text-slate-200 mb-1.5 block ml-1">Password</label>
                             <div className="relative group">
-                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-purple-600 transition-colors">
+                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-blue-600 transition-colors">
                                     <Lock className="w-5 h-5" />
                                 </div>
                                 <input
                                     type={showPassword ? 'text' : 'password'}
                                     required
-                                    className="w-full pl-11 pr-12 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl focus:ring-4 focus:ring-purple-100 focus:border-purple-400 outline-none transition-all font-medium"
+                                    className="w-full pl-11 pr-12 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  focus:ring-4 focus:ring-blue-100 focus:border-blue-400 outline-none transition-all font-medium"
                                     placeholder="••••••••"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
@@ -300,7 +300,7 @@ const Signup: React.FC = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-purple-600 transition-colors"
+                                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-blue-600 transition-colors"
                                 >
                                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                                 </button>
@@ -310,13 +310,13 @@ const Signup: React.FC = () => {
                         <div>
                             <label className="text-sm font-bold text-gray-700 dark:text-slate-200 mb-1.5 block ml-1">Confirm Password</label>
                             <div className="relative group">
-                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-purple-600 transition-colors">
+                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-blue-600 transition-colors">
                                     <Lock className="w-5 h-5" />
                                 </div>
                                 <input
                                     type={showConfirmPassword ? 'text' : 'password'}
                                     required
-                                    className="w-full pl-11 pr-12 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl focus:ring-4 focus:ring-purple-100 focus:border-purple-400 outline-none transition-all font-medium"
+                                    className="w-full pl-11 pr-12 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  focus:ring-4 focus:ring-blue-100 focus:border-blue-400 outline-none transition-all font-medium"
                                     placeholder="••••••••"
                                     value={confirmPassword}
                                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -324,7 +324,7 @@ const Signup: React.FC = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-purple-600 transition-colors"
+                                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-blue-600 transition-colors"
                                 >
                                     {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                                 </button>
@@ -335,7 +335,7 @@ const Signup: React.FC = () => {
                             type="submit"
                             disabled={loading}
                             id="signup_submit"
-                            className="w-full mt-4 py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-2xl font-black shadow-xl shadow-purple-200 flex items-center justify-center gap-2 group transition-all active:scale-95 disabled:opacity-70 disabled:active:scale-100"
+                            className="w-full mt-4 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black shadow-xl shadow-blue-200 flex items-center justify-center gap-2 group transition-all active:scale-95 disabled:opacity-70 disabled:active:scale-100"
                         >
                             {loading ? 'Creating account...' : (
                                 <>
@@ -347,7 +347,7 @@ const Signup: React.FC = () => {
 
                     <p className="text-center mt-8 text-gray-500 dark:text-slate-400 font-medium">
                         Already have an account?{' '}
-                        <Link to="/login" title="Login Page" id="login_link" className="text-purple-600 font-bold hover:underline">
+                        <Link to="/login" title="Login Page" id="login_link" className="text-blue-600 font-bold hover:underline">
                             Log In
                         </Link>
                     </p>

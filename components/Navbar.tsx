@@ -112,10 +112,10 @@ const Navbar: React.FC = () => {
           <div className="flex items-center justify-between h-12">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0">
-              <div className="bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-md shadow-indigo-500/40 group-hover:scale-105 transition-transform flex items-center justify-center">
-                <img src={AppIcon} alt="Mahetaji Logo" className="w-10 h-10 object-cover" />
+              <div className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform flex items-center justify-center">
+                <img src={AppIcon} alt="Mahetaji Logo" className="w-10 h-10 object-cover rounded-2xl" />
               </div>
-              <span className="text-2xl font-bold text-purple-700 tracking-tight">
+              <span className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
                 Mahetaji
               </span>
             </Link>
@@ -135,7 +135,7 @@ const Navbar: React.FC = () => {
                           e.stopPropagation();
                           setOpenDropdown(openDropdown === link.label ? null : link.label);
                         }}
-                        className={`flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium transition-colors ${isActive ? 'text-purple-500 bg-purple-500/10' : 'text-gray-600 dark:text-slate-300 hover:text-purple-500 dark:hover:text-purple-400 hover:bg-gray-50 dark:hover:bg-slate-800'
+                        className={`flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium transition-colors ${isActive ? 'text-blue-500 bg-blue-500/10' : 'text-gray-600 dark:text-slate-300 hover:text-blue-500 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-slate-800'
                           }`}
                       >
                         {link.label}
@@ -160,7 +160,7 @@ const Navbar: React.FC = () => {
                                 to={child.to}
                                 className="flex flex-col px-4 py-3 hover:bg-white/50 transition-colors group"
                               >
-                                <span className="text-sm font-medium text-gray-900 dark:text-white group-hover:text-purple-500 transition-colors">
+                                <span className="text-sm font-medium text-gray-900 dark:text-white group-hover:text-blue-500 transition-colors">
                                   {child.label}
                                 </span>
                                 <span className="text-xs text-gray-500 mt-0.5">{child.description}</span>
@@ -178,7 +178,7 @@ const Navbar: React.FC = () => {
                     key={link.label}
                     to={link.to ?? '#'}
                     id={`nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${isActive ? 'text-purple-500 bg-purple-500/10' : 'text-gray-600 dark:text-slate-300 hover:text-purple-500 dark:hover:text-purple-400 hover:bg-gray-50 dark:hover:bg-slate-800'
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${isActive ? 'text-blue-500 bg-blue-500/10' : 'text-gray-600 dark:text-slate-300 hover:text-blue-500 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-slate-800'
                       }`}
                   >
                     {link.label}
@@ -191,7 +191,7 @@ const Navbar: React.FC = () => {
             <div className="hidden md:flex items-center gap-3">
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-full text-gray-500 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-500/10 transition-colors"
+                className="p-2 rounded-full text-gray-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10 transition-colors"
                 aria-label="Toggle Theme"
               >
                 {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
@@ -204,12 +204,12 @@ const Navbar: React.FC = () => {
                       e.stopPropagation();
                       setOpenDropdown(openDropdown === 'profile' ? null : 'profile');
                     }}
-                    className="flex items-center gap-2 p-1.5 pr-3 rounded-full bg-purple-50 dark:bg-slate-800 hover:bg-purple-100 dark:hover:bg-slate-700 transition-colors border border-purple-100 dark:border-slate-700 group"
+                    className="flex items-center gap-2 p-1.5 pr-3 rounded-full bg-blue-50 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-slate-700 transition-colors border border-blue-100 dark:border-slate-700 group"
                   >
                     {user.photoURL ? (
-                      <img src={user.photoURL} alt="Profile" className="w-8 h-8 rounded-full border-2 border-white dark:border-slate-700 shadow-sm" />
+                      <img src={user.photoURL} alt="Profile" className="w-8 h-8 rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-sm" />
                     ) : (
-                      <div className="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-white font-bold text-xs">
+                      <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-xs">
                         {user.displayName?.charAt(0) || user.email?.charAt(0) || 'U'}
                       </div>
                     )}
@@ -223,7 +223,7 @@ const Navbar: React.FC = () => {
                         initial={{ opacity: 0, y: 10, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                        className="absolute top-full right-0 mt-2 w-56 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-700 overflow-hidden py-2"
+                        className="absolute top-full right-0 mt-2 w-56 bg-white dark:bg-slate-900  shadow-2xl border border-gray-100 dark:border-slate-700 overflow-hidden py-2"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <div className="px-4 py-3 border-b border-gray-50 mb-1">
@@ -232,7 +232,7 @@ const Navbar: React.FC = () => {
                         </div>
                         <Link 
                           to="/profile"
-                          className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
+                          className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                         >
                           <Settings className="w-4 h-4" />
                           Settings
@@ -252,13 +252,13 @@ const Navbar: React.FC = () => {
                 <>
                   <Link
                     to="/login"
-                    className="px-5 py-2 text-sm font-bold text-gray-700 dark:text-slate-200 hover:text-purple-600 transition-colors"
+                    className="px-5 py-2 text-sm font-bold text-gray-700 dark:text-slate-200 hover:text-blue-600 transition-colors"
                   >
                     Log In
                   </Link>
                   <Link
                     to="/signup"
-                    className="px-6 py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold rounded-full shadow-lg shadow-purple-200 transition-all active:scale-95"
+                    className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-full shadow-lg shadow-blue-200 transition-all active:scale-95"
                   >
                     Sign Up
                   </Link>
@@ -270,14 +270,14 @@ const Navbar: React.FC = () => {
             <div className="md:hidden flex items-center gap-2">
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-full text-gray-600 dark:text-slate-300 hover:text-purple-500 dark:hover:text-purple-400 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
+                className="p-2 rounded-full text-gray-600 dark:text-slate-300 hover:text-blue-500 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
                 aria-label="Toggle Theme"
               >
                 {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
               </button>
               <button
                 id="mobile-menu-toggle"
-                className="p-2 rounded-full text-gray-600 dark:text-slate-300 hover:text-purple-500 dark:hover:text-purple-400 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
+                className="p-2 rounded-full text-gray-600 dark:text-slate-300 hover:text-blue-500 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
                 onClick={() => setMobileOpen((o) => !o)}
                 aria-label="Toggle menu"
               >
@@ -292,25 +292,23 @@ const Navbar: React.FC = () => {
       <AnimatePresence>
         {mobileOpen && (
           <>
-            {/* Floating Paper Menu */}
             <motion.div
-              className="fixed top-[60px] right-6 sm:right-10 w-64 z-50 bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl backdrop-saturate-150 rounded-2xl rounded-tr-none shadow-2xl shadow-purple-500/20 border border-purple-500/40 flex flex-col origin-top-right md:hidden overflow-hidden"
-              initial={{ opacity: 0, scale: 0.4, rotateX: -45, rotateY: 15, y: -20 }}
-              animate={{ opacity: 1, scale: 1, rotateX: 0, rotateY: 0, y: 0 }}
-              exit={{ opacity: 0, scale: 0.4, rotateX: -45, rotateY: 15, y: -20 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              style={{ perspective: 1000 }}
+              className="fixed top-[60px] right-6 sm:right-10 w-64 z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl flex flex-col origin-top-right md:hidden overflow-hidden"
+              initial={{ opacity: 0, scale: 0.95, y: -10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: -10 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
             >
-              <div className="max-h-[80vh] overflow-y-auto border-2 border-purple-500/60 rounded-2xl rounded-tr-none p-2">
+              <div className="max-h-[80vh] overflow-y-auto p-2">
                 <nav className="flex flex-col gap-1">
                   {navLinks.map((link) => (
                     <div key={link.label}>
                       {link.to && (
                         <Link
                           to={link.to}
-                          className={`block px-4 py-3 rounded-xl text-sm font-bold transition-colors ${location.pathname === link.to || location.pathname.startsWith(link.to + '/')
-                              ? 'text-purple-500 bg-purple-500/10'
-                              : 'text-gray-700 dark:text-slate-200 hover:text-purple-500 hover:bg-white/50'
+                          className={`block px-4 py-3  text-sm font-bold transition-colors ${location.pathname === link.to || location.pathname.startsWith(link.to + '/')
+                              ? 'text-blue-500 bg-blue-500/10'
+                              : 'text-gray-700 dark:text-slate-200 hover:text-blue-500 hover:bg-white/50'
                             }`}
                         >
                           {link.label}
@@ -318,11 +316,11 @@ const Navbar: React.FC = () => {
                       )}
                     </div>
                   ))}
-                  <div className="h-px bg-purple-500/10 my-1 mx-2" />
+                  <div className="h-px bg-blue-500/10 my-1 mx-2" />
                   {user ? (
                     <>
-                      <div className="px-4 py-3 flex items-center gap-3 bg-purple-50/50 dark:bg-slate-800/80 rounded-xl mx-1 mb-1">
-                        <div className="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center text-white font-bold">
+                      <div className="px-4 py-3 flex items-center gap-3 bg-blue-50/50 dark:bg-slate-800/80  mx-1 mb-1">
+                        <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
                           {user.displayName?.charAt(0) || user.email?.charAt(0) || 'U'}
                         </div>
                         <div className="flex-1 overflow-hidden">
@@ -342,13 +340,13 @@ const Navbar: React.FC = () => {
                     <>
                       <Link
                         to="/login"
-                        className="block px-4 py-3 rounded-xl text-sm font-bold text-gray-700 dark:text-slate-200 hover:text-purple-500 transition-colors"
+                        className="block px-4 py-3  text-sm font-bold text-gray-700 dark:text-slate-200 hover:text-blue-500 transition-colors"
                       >
                         Log In
                       </Link>
                       <Link
                         to="/signup"
-                        className="block px-4 py-3 m-1 bg-purple-600 text-white rounded-xl text-sm font-black text-center shadow-lg shadow-purple-200 active:scale-95 transition-all"
+                        className="block px-4 py-3 m-1 bg-blue-600 text-white  text-sm font-black text-center shadow-lg shadow-blue-200 active:scale-95 transition-all"
                       >
                         Sign Up
                       </Link>

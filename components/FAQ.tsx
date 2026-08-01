@@ -40,13 +40,13 @@ const FAQItem: React.FC<{
         onClick={toggle}
         className="w-full py-6 flex items-center justify-between gap-4 text-left focus:outline-none group"
       >
-        <span className={`text-lg font-bold transition-colors ${isOpen ? 'text-purple-500' : 'text-gray-800 dark:text-slate-100 group-hover:text-purple-500'}`}>
+        <span className={`text-lg font-bold transition-colors ${isOpen ? 'text-blue-500' : 'text-gray-800 dark:text-slate-100 group-hover:text-blue-500'}`}>
           {item.question}
         </span>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.2 }}
-          className={`flex-shrink-0 ${isOpen ? 'text-purple-500' : 'text-gray-400'}`}
+          className={`flex-shrink-0 ${isOpen ? 'text-blue-500' : 'text-gray-400'}`}
         >
           <ChevronDown className="w-5 h-5" />
         </motion.div>
@@ -82,8 +82,8 @@ const FAQ: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-4">
-            Frequently Asked <span className="text-purple-500">Questions</span>
+          <h2 className="text-3xl md:text-4xl font-medium text-slate-900 dark:text-white mb-4">
+            Frequently Asked Questions
           </h2>
           <p className="text-gray-600 dark:text-slate-300">
             Everything you need to know about switching to Mahetaji.
@@ -91,7 +91,7 @@ const FAQ: React.FC = () => {
         </motion.div>
 
         <motion.div
-          className="bg-gray-50/50 dark:bg-slate-800/50 rounded-2xl border border-gray-100 dark:border-slate-700 p-2 md:p-8"
+          className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 md:p-8 rounded-xl shadow-sm"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

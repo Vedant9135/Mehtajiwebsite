@@ -2,17 +2,17 @@ import React from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2, Tag } from 'lucide-react';
-import { features } from '../data/features';
+import { views } from '../data/features';
 
 const FeatureDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
 
-  const featureIndex = features.findIndex((f) => f.slug === slug);
-  const feature = features[featureIndex] ?? null;
+  const featureIndex = views.findIndex((f) => f.slug === slug);
+  const feature = views[featureIndex] ?? null;
 
-  const prevFeature = featureIndex > 0 ? features[featureIndex - 1] : null;
-  const nextFeature = featureIndex < features.length - 1 ? features[featureIndex + 1] : null;
+  const prevFeature = featureIndex > 0 ? views[featureIndex - 1] : null;
+  const nextFeature = featureIndex < views.length - 1 ? views[featureIndex + 1] : null;
 
   if (!feature) {
     return (
@@ -21,7 +21,7 @@ const FeatureDetail: React.FC = () => {
         <p className="text-gray-600 dark:text-slate-300 mb-8">The feature you're looking for doesn't exist.</p>
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-purple-500 hover:text-purple-600 font-medium transition-colors"
+          className="inline-flex items-center gap-2 text-blue-500 hover:text-blue-600 font-medium transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Home
         </Link>
@@ -40,8 +40,8 @@ const FeatureDetail: React.FC = () => {
       {/* Hero */}
       <section className="relative pt-36 pb-20 overflow-hidden">
         {/* Background glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-purple-500/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-purple-500/5 blur-[100px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-blue-500/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-blue-500/5 blur-[100px] rounded-full pointer-events-none" />
 
         <div className="w-full px-4 sm:px-8 lg:px-20 xl:px-32 relative z-10">
           {/* Breadcrumb */}
@@ -70,7 +70,7 @@ const FeatureDetail: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               {/* Stat badge */}
-              <span className={`inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-600 dark:text-slate-300 mb-3`}>
+              <span className={`inline-block text-xs font-bold uppercase tracking-widest px-3 py-1  bg-white/5 border border-white/10 text-gray-600 dark:text-slate-300 mb-3`}>
                 {feature.stats}
               </span>
               <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight">
@@ -98,7 +98,7 @@ const FeatureDetail: React.FC = () => {
             {feature.tags.map((tag) => (
               <span
                 key={tag}
-                className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 px-3 py-1 rounded-full"
+                className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 px-3 py-1 "
               >
                 <Tag className="w-3 h-3" />
                 {tag}
@@ -113,42 +113,70 @@ const FeatureDetail: React.FC = () => {
         <div className="h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent" />
       </div>
 
-      {/* Highlights Grid */}
+      {/* Benefits and Features Grid */}
       <section className="py-20">
         <div className="w-full px-4 sm:px-8 lg:px-20 xl:px-32">
-          <motion.h2
-            className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-12"
+          
+          {/* Benefits Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-16"
+          >
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-8">
+              What are the benefits of this?
+            </h2>
+            <ul className="space-y-4">
+              {feature.benefits.map((benefit, i) => (
+                <motion.li 
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.05 }}
+                  className="flex items-start gap-4 text-gray-700 dark:text-slate-200 text-lg"
+                >
+                  <CheckCircle2 className={`w-6 h-6 flex-shrink-0 mt-0.5 ${colorClass.replace('bg-', 'text-')}`} />
+                  <span>{benefit}</span>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Features Section */}
+          <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            What's included
-          </motion.h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {feature.highlights.map((hl, i) => (
-              <motion.div
-                key={i}
-                className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm rounded-2xl p-6 hover:border-purple-500/40 hover:bg-gray-100 transition-all group"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-              >
-                <div className="flex items-start gap-4">
-                  <div className={`w-10 h-10 ${colorClass} bg-opacity-20 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5`}>
-                    <CheckCircle2 className="w-5 h-5 text-gray-900 dark:text-white" />
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-8">
+              What are the features of this?
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {feature.features.map((hl, i) => (
+                <motion.div
+                  key={i}
+                  className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm rounded-2xl p-6 hover:border-blue-500/40 hover:bg-gray-100 transition-all group"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className={`w-10 h-10 ${colorClass} bg-opacity-20 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5`}>
+                      <Tag className="w-5 h-5 text-gray-900 dark:text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-gray-900 dark:text-white font-semibold text-lg mb-2 group-hover:text-blue-500 transition-colors">
+                        {hl.title}
+                      </h3>
+                      <p className="text-gray-600 dark:text-slate-300 leading-relaxed">{hl.body}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-gray-900 dark:text-white font-semibold text-lg mb-2 group-hover:text-purple-500 transition-colors">
-                      {hl.title}
-                    </h3>
-                    <p className="text-gray-600 dark:text-slate-300 leading-relaxed">{hl.body}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -156,7 +184,7 @@ const FeatureDetail: React.FC = () => {
       <section className="py-16">
         <div className="w-full px-4 sm:px-8 lg:px-20 xl:px-32">
           <motion.div
-            className="bg-gray-50 dark:bg-slate-800 border border-purple-500/20 rounded-2xl p-8 md:p-12 text-center"
+            className="bg-gray-50 dark:bg-slate-800 border border-blue-500/20  p-8 md:p-12 text-center"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -173,7 +201,7 @@ const FeatureDetail: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/download"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-purple-500 hover:bg-purple-500/90 text-gray-900 dark:text-white font-semibold rounded-xl transition-colors shadow-lg shadow-teal-900/10"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-blue-500 hover:bg-blue-500/90 text-gray-900 dark:text-white font-semibold rounded-xl transition-colors shadow-lg shadow-teal-900/10"
               >
                 Download Mahetaji
               </Link>
@@ -195,9 +223,9 @@ const FeatureDetail: React.FC = () => {
             {prevFeature ? (
               <Link
                 to={`/features/${prevFeature.slug}`}
-                className="flex items-center gap-3 flex-1 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm rounded-xl p-5 hover:border-purple-500/40 hover:bg-gray-100 transition-all group"
+                className="flex items-center gap-3 flex-1 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm rounded-xl p-5 hover:border-blue-500/40 hover:bg-gray-100 transition-all group"
               >
-                <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-slate-300 group-hover:text-purple-500 transition-colors flex-shrink-0 group-hover:-translate-x-0.5 transition-transform" />
+                <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-slate-300 group-hover:text-blue-500 transition-colors flex-shrink-0 group-hover:-translate-x-0.5 transition-transform" />
                 <div>
                   <div className="text-xs text-gray-500 dark:text-slate-400 font-medium uppercase tracking-wide mb-1">Previous</div>
                   <div className="text-gray-900 dark:text-white font-semibold">{prevFeature.title}</div>
@@ -210,13 +238,13 @@ const FeatureDetail: React.FC = () => {
             {nextFeature ? (
               <Link
                 to={`/features/${nextFeature.slug}`}
-                className="flex items-center justify-end gap-3 flex-1 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm rounded-xl p-5 hover:border-purple-500/40 hover:bg-gray-100 transition-all group text-right"
+                className="flex items-center justify-end gap-3 flex-1 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm rounded-xl p-5 hover:border-blue-500/40 hover:bg-gray-100 transition-all group text-right"
               >
                 <div>
                   <div className="text-xs text-gray-500 dark:text-slate-400 font-medium uppercase tracking-wide mb-1">Next</div>
                   <div className="text-gray-900 dark:text-white font-semibold">{nextFeature.title}</div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-gray-600 dark:text-slate-300 group-hover:text-purple-500 transition-colors flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-5 h-5 text-gray-600 dark:text-slate-300 group-hover:text-blue-500 transition-colors flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             ) : (
               <div className="flex-1" />

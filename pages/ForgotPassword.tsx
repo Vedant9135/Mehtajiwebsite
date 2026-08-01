@@ -28,8 +28,8 @@ const ForgotPassword: React.FC = () => {
     return (
         <div className="min-h-screen pt-24 pb-12 flex items-center justify-center bg-slate-50 dark:bg-slate-800 relative overflow-hidden">
             {/* Background Orbs */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-purple-200/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-300/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none" />
+            <div className="absolute top-0 right-0 w-96 h-96 bg-blue-200/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-300/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none" />
 
             <motion.div 
                 initial={{ opacity: 0, y: 20 }}
@@ -41,7 +41,7 @@ const ForgotPassword: React.FC = () => {
                         <motion.div 
                             initial={{ scale: 0.5, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
-                            className="w-16 h-16 bg-purple-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-purple-200"
+                            className="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-200"
                         >
                             <KeyRound className="w-8 h-8" />
                         </motion.div>
@@ -62,7 +62,7 @@ const ForgotPassword: React.FC = () => {
                             <p className="text-gray-500 dark:text-slate-400 mb-8">We've sent a password reset link to <span className="font-bold text-gray-900 dark:text-white">{email}</span></p>
                             <Link 
                                 to="/login" 
-                                className="inline-flex items-center gap-2 text-purple-600 font-bold hover:underline"
+                                className="inline-flex items-center gap-2 text-blue-600 font-bold hover:underline"
                             >
                                 Back to login
                             </Link>
@@ -70,7 +70,7 @@ const ForgotPassword: React.FC = () => {
                     ) : (
                         <>
                             {error && (
-                                <div className="bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 p-4 rounded-xl text-sm font-medium mb-6 border border-red-100 dark:border-red-500/20 animate-shake">
+                                <div className="bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 p-4  text-sm font-medium mb-6 border border-red-100 dark:border-red-500/20 animate-shake">
                                     {error}
                                 </div>
                             )}
@@ -79,13 +79,13 @@ const ForgotPassword: React.FC = () => {
                                 <div>
                                     <label className="text-sm font-bold text-gray-700 dark:text-slate-200 mb-1.5 block ml-1">Email Address</label>
                                     <div className="relative group">
-                                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-purple-600 transition-colors">
+                                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-blue-600 transition-colors">
                                             <Mail className="w-5 h-5" />
                                         </div>
                                         <input
                                             type="email"
                                             required
-                                            className="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl focus:ring-4 focus:ring-purple-100 focus:border-purple-400 outline-none transition-all font-medium"
+                                            className="w-full pl-11 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-100 dark:border-slate-700  focus:ring-4 focus:ring-blue-100 focus:border-blue-400 outline-none transition-all font-medium"
                                             placeholder="your@email.com"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
@@ -96,7 +96,7 @@ const ForgotPassword: React.FC = () => {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-2xl font-black shadow-xl shadow-purple-200 flex items-center justify-center gap-2 group transition-all active:scale-95 disabled:opacity-70 disabled:active:scale-100"
+                                    className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black shadow-xl shadow-blue-200 flex items-center justify-center gap-2 group transition-all active:scale-95 disabled:opacity-70 disabled:active:scale-100"
                                 >
                                     {loading ? 'Sending link...' : (
                                         <>
@@ -107,7 +107,7 @@ const ForgotPassword: React.FC = () => {
                             </form>
 
                             <div className="text-center mt-8">
-                                <Link to="/login" className="text-gray-500 dark:text-slate-400 font-bold hover:text-purple-600 transition-colors flex items-center justify-center gap-2">
+                                <Link to="/login" className="text-gray-500 dark:text-slate-400 font-bold hover:text-blue-600 transition-colors flex items-center justify-center gap-2">
                                     Back to login
                                 </Link>
                             </div>

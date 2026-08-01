@@ -72,7 +72,7 @@ const Download: React.FC = () => {
     <div className="min-h-screen">
       {/* Hero */}
       <section className="relative pt-36 pb-20 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-purple-500/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-blue-500/10 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="w-full px-4 sm:px-8 lg:px-20 xl:px-32 relative z-10">
           <motion.div
@@ -81,12 +81,9 @@ const Download: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block mb-4 px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full text-amber-400 text-sm font-medium tracking-wide uppercase animate-pulse">
-              Pre-Launch — Coming Soon
-            </span>
             <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight">
               Download{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-teal-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-teal-400">
                 Mahetaji
               </span>
             </h1>
@@ -95,14 +92,14 @@ const Download: React.FC = () => {
             </p>
 
             {/* Platform Toggle */}
-            <div className="inline-flex bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl p-1 mb-10">
+            <div className="inline-flex bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700  p-1 mb-10">
               <button
                 id="platform-mac"
                 onClick={() => setActivePlatform('mac')}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                className={`flex items-center gap-2 px-6 py-2.5  text-sm font-bold transition-all ${
                   activePlatform === 'mac'
-                    ? (platform === 'mac' ? 'bg-purple-600 text-white shadow-xl shadow-purple-200 scale-105' : 'bg-gray-200 dark:bg-slate-700 text-gray-900 dark:text-white shadow-md scale-105')
-                    : 'text-gray-600 dark:text-slate-300 hover:text-purple-600 hover:bg-purple-50'
+                    ? (platform === 'mac' ? 'bg-blue-600 text-white shadow-xl shadow-blue-200 scale-105' : 'bg-gray-200 dark:bg-slate-700 text-gray-900 dark:text-white shadow-md scale-105')
+                    : 'text-gray-600 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50'
                 }`}
               >
                 <Laptop className="w-4 h-4" /> macOS
@@ -110,10 +107,10 @@ const Download: React.FC = () => {
               <button
                 id="platform-windows"
                 onClick={() => setActivePlatform('windows')}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                className={`flex items-center gap-2 px-6 py-2.5  text-sm font-bold transition-all ${
                   activePlatform === 'windows'
-                    ? (platform === 'windows' ? 'bg-purple-600 text-white shadow-xl shadow-purple-200 scale-105' : 'bg-gray-200 dark:bg-slate-700 text-gray-900 dark:text-white shadow-md scale-105')
-                    : 'text-gray-600 dark:text-slate-300 hover:text-purple-600 hover:bg-purple-50'
+                    ? (platform === 'windows' ? 'bg-blue-600 text-white shadow-xl shadow-blue-200 scale-105' : 'bg-gray-200 dark:bg-slate-700 text-gray-900 dark:text-white shadow-md scale-105')
+                    : 'text-gray-600 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50'
                 }`}
               >
                 <Monitor className="w-4 h-4" /> Windows
@@ -121,10 +118,10 @@ const Download: React.FC = () => {
               <button
                 id="platform-android"
                 onClick={() => setActivePlatform('android')}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                className={`flex items-center gap-2 px-6 py-2.5  text-sm font-bold transition-all ${
                   activePlatform === 'android'
-                    ? (platform === 'android' ? 'bg-purple-600 text-white shadow-xl shadow-purple-200 scale-105' : 'bg-gray-200 dark:bg-slate-700 text-gray-900 dark:text-white shadow-md scale-105')
-                    : 'text-gray-600 dark:text-slate-300 hover:text-purple-600 hover:bg-purple-50'
+                    ? (platform === 'android' ? 'bg-blue-600 text-white shadow-xl shadow-blue-200 scale-105' : 'bg-gray-200 dark:bg-slate-700 text-gray-900 dark:text-white shadow-md scale-105')
+                    : 'text-gray-600 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50'
                 }`}
               >
                 <Smartphone className="w-4 h-4" /> Android App
@@ -137,16 +134,16 @@ const Download: React.FC = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm rounded-2xl p-8 mb-4"
+              className="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm  p-8 mb-4"
             >
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-14 h-14 bg-purple-500/20 rounded-xl border border-purple-500/30 flex items-center justify-center">
+                <div className="w-14 h-14 bg-blue-500/20 rounded-xl border border-blue-500/30 flex items-center justify-center">
                   {activePlatform === 'mac' ? (
-                    <Laptop className="w-7 h-7 text-purple-500" />
+                    <Laptop className="w-7 h-7 text-blue-500" />
                   ) : activePlatform === 'android' ? (
-                    <Smartphone className="w-7 h-7 text-purple-500" />
+                    <Smartphone className="w-7 h-7 text-blue-500" />
                   ) : (
-                    <Monitor className="w-7 h-7 text-purple-500" />
+                    <Monitor className="w-7 h-7 text-blue-500" />
                   )}
                 </div>
                 <div className="text-left">
@@ -159,7 +156,7 @@ const Download: React.FC = () => {
                 </div>
               </div>
 
-              <div className="w-full px-6 py-3.5 bg-purple-500/10 border border-purple-500/40 rounded-xl text-purple-500 font-semibold text-center flex items-center justify-center gap-2 cursor-not-allowed select-none opacity-75">
+              <div className="w-full px-6 py-3.5 bg-blue-500/10 border border-blue-500/40  text-blue-500 font-semibold text-center flex items-center justify-center gap-2 cursor-not-allowed select-none opacity-75">
                 <Clock className="w-5 h-5" />
                 Download Coming Soon
               </div>
@@ -193,13 +190,13 @@ const Download: React.FC = () => {
             {benefits.map((b, i) => (
               <motion.div
                 key={i}
-                className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm rounded-xl p-6 hover:border-purple-500/30 transition-colors"
+                className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 shadow-sm  p-6 hover:border-blue-500/30 transition-colors"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
               >
-                <div className="w-10 h-10 bg-purple-500/10 rounded-lg flex items-center justify-center text-purple-500 mb-4">
+                <div className="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center text-blue-500 mb-4">
                   <b.icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-gray-900 dark:text-white font-semibold mb-2">{b.title}</h3>
@@ -226,8 +223,8 @@ const Download: React.FC = () => {
             {(['mac', 'windows', 'android'] as const).map((plt) => (
               <motion.div
                 key={plt}
-                className={`bg-white dark:bg-slate-900 border rounded-2xl p-6 transition-colors ${
-                  activePlatform === plt ? 'border-purple-500/40 bg-purple-50/5' : 'border-gray-200 dark:border-slate-700 shadow-sm'
+                className={`bg-white dark:bg-slate-900 border  p-6 transition-colors ${
+                  activePlatform === plt ? 'border-blue-500/40 bg-blue-50/5' : 'border-gray-200 dark:border-slate-700 shadow-sm'
                 }`}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -247,7 +244,7 @@ const Download: React.FC = () => {
                   </h3>
                   
                   {activePlatform === plt && (
-                    <span className="ml-auto text-xs font-semibold text-purple-500 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/20">
+                    <span className="ml-auto text-xs font-semibold text-blue-500 bg-blue-500/10 px-2 py-0.5  border border-blue-500/20">
                       Selected Platform
                     </span>
                   )}
@@ -280,7 +277,7 @@ const Download: React.FC = () => {
             >
               Recent Releases
             </motion.h2>
-            <Link to="/changelog" className="text-purple-500 hover:text-purple-500 text-sm font-medium transition-colors">
+            <Link to="/changelog" className="text-blue-500 hover:text-blue-500 text-sm font-medium transition-colors">
               Full changelog →
             </Link>
           </div>
@@ -289,9 +286,9 @@ const Download: React.FC = () => {
             {versions.map((v, i) => (
               <motion.div
                 key={v.version}
-                className={`border rounded-xl p-6 ${
+                className={`border  p-6 ${
                   v.current
-                    ? 'border-purple-500/30 bg-purple-500/5'
+                    ? 'border-blue-500/30 bg-blue-500/5'
                     : 'border-gray-200 dark:border-slate-700 shadow-sm bg-gray-50 dark:bg-slate-800'
                 }`}
                 initial={{ opacity: 0, x: -16 }}
@@ -300,10 +297,10 @@ const Download: React.FC = () => {
                 transition={{ delay: i * 0.1 }}
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="font-mono text-purple-500 font-bold">{v.version}</span>
+                  <span className="font-mono text-blue-500 font-bold">{v.version}</span>
                   <span className="text-gray-500 dark:text-slate-400 text-sm">{v.date}</span>
                   {v.current && (
-                    <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                    <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5  border border-emerald-500/20">
                       Latest
                     </span>
                   )}
@@ -311,7 +308,7 @@ const Download: React.FC = () => {
                 <ul className="space-y-1">
                   {v.notes.map((note, j) => (
                     <li key={j} className="flex items-start gap-2 text-gray-600 dark:text-slate-300 text-sm">
-                      <span className="w-1.5 h-1.5 rounded-full bg-purple-500 mt-1.5 flex-shrink-0" />
+                      <span className="w-1.5 h-1.5  bg-blue-500 mt-1.5 flex-shrink-0" />
                       {note}
                     </li>
                   ))}
