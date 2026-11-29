@@ -36,8 +36,8 @@ const Features: React.FC = () => {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6 }}
               >
-                <div className={`flex flex-col lg:flex-row${index % 2 === 1 ? '-reverse' : ''} gap-12`}>
-                  <div className="lg:w-1/3">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                  <div className={index % 2 === 1 ? 'lg:order-3' : 'lg:order-1'}>
                     <div className={`mb-6 h-14 w-14 rounded-xl ${view.color} flex items-center justify-center shadow-sm`}>
                         <Icon className="w-8 h-8 text-white" />
                     </div>
@@ -54,28 +54,27 @@ const Features: React.FC = () => {
                     </Link>
                   </div>
 
-                  <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <div>
-                      <h4 className="text-sm font-bold tracking-wider text-slate-400 uppercase mb-4">Benefits</h4>
-                      <ul className="space-y-4">
-                        {view.benefits.map((benefit, i) => (
-                          <li key={i} className="flex items-start gap-3 text-slate-700 dark:text-slate-300">
-                            <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                            <span className="text-sm leading-relaxed">{benefit}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold tracking-wider text-slate-400 uppercase mb-4">Key Features</h4>
-                      <div className="space-y-4">
-                        {view.features.map((feature, i) => (
-                          <div key={i} className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                            <h5 className="font-bold text-slate-900 dark:text-white text-sm mb-2">{feature.title}</h5>
-                            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{feature.body}</p>
-                          </div>
-                        ))}
-                      </div>
+                  <div className="lg:order-2">
+                    <h4 className="text-sm font-bold tracking-wider text-slate-400 uppercase mb-4">Benefits</h4>
+                    <ul className="space-y-4">
+                      {view.benefits.map((benefit, i) => (
+                        <li key={i} className="flex items-start gap-3 text-slate-700 dark:text-slate-300">
+                          <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                          <span className="text-sm leading-relaxed">{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className={index % 2 === 1 ? 'lg:order-1' : 'lg:order-3'}>
+                    <h4 className="text-sm font-bold tracking-wider text-slate-400 uppercase mb-4">Key Features</h4>
+                    <div className="space-y-4">
+                      {view.features.map((feature, i) => (
+                        <div key={i} className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                          <h5 className="font-bold text-slate-900 dark:text-white text-sm mb-2">{feature.title}</h5>
+                          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{feature.body}</p>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>

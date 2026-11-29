@@ -37,11 +37,11 @@ const Login: React.FC = () => {
         setLoading(true);
         setError('');
         try {
-            let loginEmail = identifier;
+            let loginEmail = identifier.trim();
 
             // If it's a phone number (consists purely of digits), try to find the email in Firestore
-            if (isPhone(identifier)) {
-                const fullPhone = `${countryCode}${identifier}`;
+            if (isPhone(loginEmail)) {
+                const fullPhone = `${countryCode}${loginEmail}`;
                 const q = query(collection(db, 'users'), where('phone', '==', fullPhone));
                 const querySnapshot = await getDocs(q);
                 

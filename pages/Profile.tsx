@@ -12,6 +12,7 @@ import { doc, getDoc, updateDoc, setDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { useNavigate } from 'react-router-dom';
 import { encryptLicenseKey } from '../lib/crypto';
+import { LoadingScreen } from '../components/LoadingScreen';
 
 const Profile: React.FC = () => {
     const [user, setUser] = useState<any>(null);
@@ -228,11 +229,7 @@ const Profile: React.FC = () => {
     };
 
     if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-800">
-                <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600  animate-spin"></div>
-            </div>
-        );
+        return <LoadingScreen fullScreen={true} />;
     }
 
     const tabs = [
@@ -296,10 +293,18 @@ const Profile: React.FC = () => {
                                             <div className="w-24 h-24 rounded-3xl bg-blue-100 flex items-center justify-center text-blue-600 border-4 border-white dark:border-slate-700 shadow-lg overflow-hidden">
                                                 {uploading ? (
                                                     <div className="animate-spin w-6 h-6 border-2 border-blue-600 border-t-transparent " />
-                                                ) : user?.photoURL ? (
-                                                    <img src={user.photoURL} alt="Profile" className="w-full h-full object-cover" />
                                                 ) : (
-                                                    <span className="text-3xl font-black">{name.charAt(0)}</span>
+                                                    <>
+                                                        <span className="text-3xl font-black">{name.charAt(0)?.toUpperCase() || 'U'}</span>
+                                                        {user?.photoURL && (
+                                                            <img
+                                                                src={user.photoURL}
+                                                                alt="Profile"
+                                                                className="absolute inset-0 w-full h-full object-cover"
+                                                                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                                                            />
+                                                        )}
+                                                    </>
                                                 )}
                                             </div>
                                             <input

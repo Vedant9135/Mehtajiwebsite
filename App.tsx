@@ -14,6 +14,7 @@ import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Profile from './pages/Profile';
 import ForgotPassword from './pages/ForgotPassword';
+import { LoadingScreen } from './components/LoadingScreen';
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -51,11 +52,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   }, []);
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
-      </div>
-    );
+    return <LoadingScreen fullScreen={true} />;
   }
 
   if (!user) {
@@ -68,7 +65,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 const App: React.FC = () => {
   return (
     <Router>
-      <div className="min-h-screen bg-white dark:bg-slate-900 text-gray-900 dark:text-white overflow-x-hidden selection:bg-blue-500 selection:text-white flex flex-col">
+      <div className="min-h-screen bg-white dark:bg-black text-gray-900 dark:text-white overflow-x-hidden selection:bg-blue-500 selection:text-white flex flex-col">
         <ScrollToTop />
         <Navbar />
         <main className="flex-grow">

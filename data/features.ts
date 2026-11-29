@@ -19,50 +19,50 @@ export const views: ViewModule[] = [
   {
     slug: 'accounting',
     title: 'Accounting',
-    description: 'Automated ledger entries, daily bookkeeping, and bank reconciliation.',
-    longDescription: 'Manage your entire financial lifecycle with smart AI-assisted accounting. From daily expense recording to bank reconciliation, this view ensures your books are always accurate and up-to-date.',
+    description: 'Keyboard-first voucher entry, ledger management, and Excel imports.',
+    longDescription: 'Manage your entire financial lifecycle securely offline. From rapid keyboard-first data entry to importing opening balances from Excel, this view ensures your books are always accurate and up-to-date without needing cloud connectivity.',
     icon: BookOpen,
     color: 'bg-blue-500',
-    stats: 'Automated',
+    stats: 'Offline Secure',
     tags: ['Ledger', 'Bookkeeping', 'Banking'],
     benefits: [
-      'Save time with automated, keyboard-first data entry.',
-      'Reduce errors with AI-driven categorization.',
+      'Save time with rapid, keyboard-first voucher entry.',
+      'Secure all your financial data fully offline.',
       'Always know your financial standing with real-time balance sheets.'
     ],
     features: [
-      { title: 'Smart Accounting', body: 'AI categorizes transactions instantly and flags anomalies.' },
-      { title: 'Effortless Bookkeeping', body: 'Record daily expenses and generate vouchers automatically.' },
-      { title: 'Bank Reconciliation', body: 'Import bank statement CSVs and auto-match transactions.' }
+      { title: 'Offline Bookkeeping', body: 'Record daily expenses and generate vouchers rapidly using keyboard shortcuts.' },
+      { title: 'Ledger Management', body: 'Easily create and manage account groups and ledgers with custom opening balances.' },
+      { title: 'Excel Imports', body: 'Instantly bulk-import your entire ledger catalog from Excel.' }
     ],
     screenshotAlt: 'Accounting Dashboard'
   },
   {
     slug: 'inventory',
     title: 'Inventory',
-    description: 'Track stock levels, set alerts, and manage multiple warehouses.',
-    longDescription: 'From raw materials to finished goods, get complete visibility across every warehouse or store location. Never run out of critical stock again with real-time alerts and batch tracking.',
+    description: 'Track precise stock levels, manage daily rates, and monitor inward/outward history.',
+    longDescription: 'Get complete visibility of your stock. Manage physical goods with precise inward and outward history tracking, set daily selling and tax rates, and easily import large catalogs from Excel.',
     icon: Package,
     color: 'bg-emerald-500',
-    stats: 'Multi-Warehouse',
+    stats: 'Real-time Stock',
     tags: ['Stock', 'Alerts', 'Tracking'],
     benefits: [
       'Prevent stockouts with automated low-stock alerts.',
       'Track items precisely with batch and serial numbers.',
-      'Manage multiple locations from a single dashboard.'
+      'Import large product catalogs easily with smart Excel injection.'
     ],
     features: [
-      { title: 'Multi-Warehouse', body: 'Manage inventory across unlimited branches or retail counters.' },
+      { title: 'Detailed Item History', body: 'Track every unit from purchase to sale with complete chronological ledger histories per item.' },
       { title: 'Batch & Serial Tracking', body: 'Track every unit from purchase to sale with lot numbers.' },
-      { title: 'Companion Scanning', body: 'Instant touch-friendly checkout and local WiFi companion scanner.' }
+      { title: 'Bulk Excel Import', body: 'Instantly bring in stock items and units via Excel with automatic reference mapping.' }
     ],
     screenshotAlt: 'Inventory Dashboard'
   },
   {
     slug: 'reports',
     title: 'Reports',
-    description: 'Visual financial insights, P&L statements, and customized data slicing.',
-    longDescription: 'Turn raw numbers into clear decisions. Generate publication-ready financial statements, interactive charts, and custom KPI dashboards — exportable with one click.',
+    description: 'Instant financial insights, P&L statements, and customizable print-ready reports.',
+    longDescription: 'Turn raw numbers into clear decisions. Generate publication-ready financial statements like Balance Sheets and P&L completely offline.',
     icon: FileBarChart,
     color: 'bg-amber-500',
     stats: 'Visual Insights',
@@ -75,15 +75,15 @@ export const views: ViewModule[] = [
     features: [
       { title: 'Advanced Reports', body: 'Balance sheets and profit & loss statements at a glance.' },
       { title: 'Financial Tagging', body: 'Organize transactions with custom tags for better filtering and analysis.' },
-      { title: 'Scheduled Exports', body: 'Automate PDF or Excel exports sent directly to your email.' }
+      { title: 'Print-Ready Formats', body: 'Generate and print beautiful, professional financial reports directly from your desktop.' }
     ],
     screenshotAlt: 'Reports Dashboard'
   },
   {
     slug: 'taxation',
     title: 'Taxation (GST)',
-    description: 'GST verification, GSTR reports, and compliance tracking.',
-    longDescription: 'Ensure error-free tax filing with built-in validation. Capture tax at every transaction, maintain an auto-reconciled ITC register, and generate GSTR returns ready for filing.',
+    description: 'Offline GSTIN validation (Mod-36), GSTR reports, and compliance tracking.',
+    longDescription: 'Ensure error-free tax filing with built-in validation. Capture tax at every transaction and easily generate GSTR-ready reports using official Mod-36 checksum verification.',
     icon: Calculator,
     color: 'bg-rose-500',
     stats: 'GST Compliant',
@@ -96,7 +96,7 @@ export const views: ViewModule[] = [
     features: [
       { title: 'GST Verification', body: 'Verify GSTINs instantly with official Mod-36 checksum algorithm.' },
       { title: 'GSTR Ready', body: 'Generate GSTR-1, GSTR-2, and GSTR-3B reports with one click.' },
-      { title: 'E-Invoice Integration', body: 'Push e-invoices directly to the IRP and generate e-Way bills.' }
+      { title: 'Offline Compliance', body: 'Safely calculate and track your tax liabilities completely offline without exposing business data.' }
     ],
     screenshotAlt: 'Taxation Dashboard'
   },

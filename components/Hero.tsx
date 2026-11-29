@@ -57,7 +57,7 @@ const Hero: React.FC = () => {
   }, [displayText, isTyping, showResult, currentCase]);
 
   return (
-    <section id="download" className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden bg-white dark:bg-slate-950">
+    <section id="download" className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden bg-white dark:bg-black">
       <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-30 pointer-events-none"></div>
       <div className="w-full px-4 sm:px-8 lg:px-20 xl:px-32 relative z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
@@ -77,7 +77,7 @@ const Hero: React.FC = () => {
           {/* Visual / Mockup Element */}
           <div className="lg:w-7/12 w-full relative z-20 mt-12 lg:mt-0" style={{ perspective: 1200 }}>
             <motion.div 
-              className="relative w-full aspect-[16/10] bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl"
+              className="relative w-full aspect-[16/10] bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl shadow-slate-200/50 dark:shadow-neutral-700/50"
               initial={{ opacity: 0, y: 40, rotateX: 12, rotateY: -8, rotateZ: 2 }}
               animate={{ opacity: 1, y: 0, rotateX: 12, rotateY: -8, rotateZ: 2 }}
               transition={{ duration: 1, type: "spring", bounce: 0.4 }}
@@ -96,7 +96,7 @@ const Hero: React.FC = () => {
               </div>
 
               {/* Fake UI Content - App Mockup */}
-              <div className="h-full w-full relative overflow-hidden bg-gray-50/50">
+              <div className="h-full w-full relative overflow-hidden bg-gray-50/50 dark:bg-transparent">
                 {/* Blurred Background Layer */}
                 <div className="absolute inset-0 p-4 flex flex-col blur-[2px] opacity-80">
                   {/* Fake Top Bar */}

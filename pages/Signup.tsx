@@ -89,7 +89,8 @@ const Signup: React.FC = () => {
         }
 
         try {
-            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            const trimmedEmail = email.trim();
+            const userCredential = await createUserWithEmailAndPassword(auth, trimmedEmail, password);
             const user = userCredential.user;
 
             // 1. Update profile with name immediately
@@ -97,12 +98,24 @@ const Signup: React.FC = () => {
                 displayName: name
             });
 
-            // 2. Send verification email
-            await sendEmailVerification(user);
+            // 2. Send verification email (Bypassed)
+            // await sendEmailVerification(user);
             
-            // 3. Switch to verification screen instead of navigating immediately
-            setIsVerifying(true);
-            setResendCooldown(60);
+            // 3. Save phone mapping in Firestore directly
+            const fullPhone = `${countryCode}${phone}`;
+            await setDoc(doc(db, 'users', user.uid), {
+                uid: user.uid,
+                name: name,
+                email: trimmedEmail,
+                phone: fullPhone,
+                createdAt: new Date().toISOString()
+            });
+
+            // 4. Store UID securely
+            await storeSecureUID(user.uid);
+            
+            // 5. Navigate directly
+            navigate('/download');
         } catch (err: any) {
             setError(err.message || 'Failed to create account');
         } finally {

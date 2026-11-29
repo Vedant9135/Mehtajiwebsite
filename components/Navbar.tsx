@@ -104,7 +104,7 @@ const Navbar: React.FC = () => {
     <>
       <motion.header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled || mobileOpen
-            ? 'bg-white/40 dark:bg-slate-900/40 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] py-3'
+            ? 'bg-white/40 dark:bg-slate-900/40 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/60 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] py-3'
             : 'bg-transparent py-5'
           } ${hidden && !mobileOpen ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'}`}
       >
@@ -206,13 +206,17 @@ const Navbar: React.FC = () => {
                     }}
                     className="flex items-center gap-2 p-1.5 pr-3 rounded-full bg-blue-50 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-slate-700 transition-colors border border-blue-100 dark:border-slate-700 group"
                   >
-                    {user.photoURL ? (
-                      <img src={user.photoURL} alt="Profile" className="w-8 h-8 rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-sm" />
-                    ) : (
-                      <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-xs">
-                        {user.displayName?.charAt(0) || user.email?.charAt(0) || 'U'}
-                      </div>
-                    )}
+                    <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-xs relative overflow-hidden">
+                      {user.displayName?.charAt(0)?.toUpperCase() || user.email?.charAt(0)?.toUpperCase() || 'U'}
+                      {user.photoURL && (
+                        <img
+                          src={user.photoURL}
+                          alt="Profile"
+                          className="absolute inset-0 w-full h-full rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-sm"
+                          onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                        />
+                      )}
+                    </div>
                     <span className="text-sm font-bold text-gray-700 dark:text-slate-200">{user.displayName?.split(' ')[0] || 'Profile'}</span>
                     <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${openDropdown === 'profile' ? 'rotate-180' : ''}`} />
                   </button>
