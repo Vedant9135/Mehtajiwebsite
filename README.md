@@ -1,20 +1,48 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Mahetaji Landing Page
 
-# Run and deploy your AI Studio app
+A modern landing page for **Mahetaji**, an AI-powered accounting software.
 
-This contains everything you need to run your app locally.
+## Tech Stack
 
-View your app in AI Studio: https://ai.studio/apps/drive/1bpQMQPs_Dsz74CU-wbxxulBUmClO8tfd
+- **Framework:** React 19 + TypeScript + Vite
+- **Routing & Motion:** React Router, Framer Motion, Lucide React
+- **Backend & Hosting:** Firebase (Hosting, Firestore, Storage)
 
-## Run Locally
+## Prerequisites
 
-**Prerequisites:**  Node.js
+- Node.js (v18+ recommended)
+- Firebase CLI (for deployment)
 
+## Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env` (or `.env.local`) and fill in your Firebase credentials:
+   ```bash
+   cp .env.example .env
+   ```
+   Required variables:
+   - `VITE_FIREBASE_API_KEY`
+   - `VITE_FIREBASE_AUTH_DOMAIN`
+   - `VITE_FIREBASE_PROJECT_ID`
+   - `VITE_FIREBASE_STORAGE_BUCKET`
+   - `VITE_FIREBASE_MESSAGING_SENDER_ID`
+   - `VITE_FIREBASE_APP_ID`
+
+3. **Run locally:**
+   ```bash
+   npm run dev
+   ```
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start Vite development server |
+| `npm run build` | Build production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run deploy` | Build and deploy to Firebase Hosting |
